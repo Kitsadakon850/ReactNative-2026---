@@ -1,98 +1,126 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from "expo-router";
+import {
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Index() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.contentContainer}
+        showsVerticalScrollIndicator={true}
+      >
+        <Link href="/page2" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>ไปหน้าที่ 2</Text>
+          </TouchableOpacity>
+        </Link>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <Link href="/ex01" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX1</Text>
+          </TouchableOpacity>
+        </Link>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Link href="/ex02" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX2</Text>
+          </TouchableOpacity>
+        </Link>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Link href="/ex03" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX3</Text>
+          </TouchableOpacity>
+        </Link>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Link href="/ex04" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX4</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex05" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX5</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex06" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX6</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex07" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX7</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex08" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX8</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex09" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX9</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex10" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX10</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex11" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX11</Text>
+          </TouchableOpacity>
+        </Link>
+
+        <Link href="/ex12" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>EX12</Text>
+          </TouchableOpacity>
+        </Link>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: "#fff",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  container: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
   },
-  title: {
-    textAlign: 'center',
+  contentContainer: {
+    alignItems: "center",
+    paddingVertical: 30,
   },
-  code: {
-    textTransform: 'uppercase',
+  link: {
+    marginVertical: 8,
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    backgroundColor: "#2196F3",
+    borderRadius: 8,
+    width: "80%",
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  linkText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
