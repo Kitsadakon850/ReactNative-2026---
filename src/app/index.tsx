@@ -4,7 +4,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
 } from "react-native";
 
@@ -93,28 +92,42 @@ export default function Index() {
             <Text style={styles.linkText}>EX12</Text>
           </TouchableOpacity>
         </Link>
-        
-      <Link href="/test-components" style={styles.link}>
-        <Text style={styles.linkText}>Test Components</Text>
-      </Link>
 
-        <Link href="/test-greeting" style={styles.link}>
-        <Text style={styles.linkText}>Test Greeting</Text>
-      </Link>
+        <Link href="/test-components" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Test Components</Text>
+          </TouchableOpacity>
+        </Link>
 
-      <Link href="/travel" style={styles.link}>
-        <Text style={styles.linkText}>Travel</Text>
-      </Link>
+        <Link href="/test-greeting" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Test Greeting</Text>
+          </TouchableOpacity>
+        </Link>
 
-       <Link href="/resort" style={styles.link}>
-        <Text style={styles.linkText}>Resort</Text>
-      </Link>
+        <Link href="/travel" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Travel</Text>
+          </TouchableOpacity>
+        </Link>
 
-      <Link href="/review" style={styles.link}>
-        <Text style={styles.linkText}>Review</Text>
-      </Link>
+        <Link href="/resort" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Resort</Text>
+          </TouchableOpacity>
+        </Link>
 
+        <Link href="/review" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Review</Text>
+          </TouchableOpacity>
+        </Link>
+        <Link href="/health" style={styles.link}>
+  <Text style={styles.linkText}>Health</Text>
+</Link>
 
+  
+ 
 
       </ScrollView>
     </SafeAreaView>
@@ -147,15 +160,4 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
   },
-  
-});                                         
- 
- ({
-  container: {    flex: 1,    justifyContent: "center",    alignItems: "center",  },
-  link: {    margin: 10,    padding: 10,    backgroundColor: "#2196F3",    borderRadius: 5,  },
-  linkText: {    color: "#fff",    fontSize: 16,    textAlign: "center",  },
 });
-
-
- 
-
