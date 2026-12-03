@@ -122,13 +122,18 @@ export default function Index() {
             <Text style={styles.linkText}>Review</Text>
           </TouchableOpacity>
         </Link>
-        <Link href="/health" style={styles.link}>
-  <Text style={styles.linkText}>Health</Text>
-</Link>
 
-  
- 
+        <Link href="/health" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Health</Text>
+          </TouchableOpacity>
+        </Link>
 
+        <Link href="/extra" asChild>
+          <TouchableOpacity style={styles.link}>
+            <Text style={styles.linkText}>Extra</Text>
+          </TouchableOpacity>
+        </Link>
       </ScrollView>
     </SafeAreaView>
   );
